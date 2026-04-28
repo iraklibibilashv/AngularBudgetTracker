@@ -1,0 +1,107 @@
+<div class="header">
+  <h1>Budget Tracker</h1>
+</div>
+
+<div class="dashboard">
+  <h2>Dashboard</h2>
+
+  <div class="summary-cards">
+    <div class="income">
+      <p>Total Income</p>
+      <p class="amount">₾ {{ getTotalIncome() }}</p>
+    </div>
+    <div class="expenses">
+      <p>Total Expenses</p>
+      <p class="amount">₾ {{ getTotalExpense() }}</p>
+    </div>
+    <div class="balance">
+      <p>Balance</p>
+      <p class="amount">₾ {{ getBalance() }}</p>
+    </div>
+  </div>
+
+  <div class="categories">
+    <h2>Spending by category</h2>
+    <ul class="bycategory">
+      @for (cat of expenseCategories; track cat) {
+        <li>{{ cat }}</li>
+      }
+    </ul>
+  </div>
+
+  <div class="addtransaction">
+    <h2>Add transaction</h2>
+    <div class="addnew">
+      <div class="type">
+        <label>Type</label>
+        <select [(ngModel)]="newTransaction.type" (ngModelChange)="onTypeChange()">
+          <option value="income">Income</option>
+          <option value="expense">Expense</option>
+        </select>
+      </div>
+      <div class="amount">
+        <label>Amount</label>
+        <input type="number" [(ngModel)]="newTransaction.amount" placeholder="₾ 0.00" />
+      </div>
+      <div class="categoriestransation">
+        <label>Category</label>
+        <select [(ngModel)]="newTransaction.category">
+          @for (cat of currentCategories; track cat) {
+            <option [value]="cat">{{ cat }}</option>
+          }
+        </select>
+      </div>
+      <div class="date">
+        <label>Date</label>
+        <input type="date" [(ngModel)]="newTransaction.date" />
+      </div>
+      <div class="description">
+        <label>Description</label>
+        <input type="text" [(ngModel)]="newTransaction.name" placeholder="Description" />
+      </div>
+    </div>
+    <button class="add-btn" (click)="addTransaction()">Add</button>
+  </div>
+
+  <div class="recenttransaction">
+    <div class="recent-header">
+      <h2>Recent transactions</h2>
+      <button class="clear-btn" (click)="clearTransactions()">Clear</button>
+    </div>
+    <div class="recent">
+      @if (transactions.length > 0) {
+        <div class="tx-header">
+          <span>Description</span>
+          <span>Category</span>
+          <span>Date</span>
+          <span>Amount</span>
+        </div>
+      }
+
+      @if (transactions.length === 0) {
+        <p class="empty">No transactions yet.</p>
+      }
+
+      @for (tx of transactions; track tx.date) {
+        <div
+          class="transaction-item"
+          [class.item-income]="tx.type === 'income'"
+          [class.item-expense]="tx.type === 'expense'"
+        >
+          <div class="tx-body">
+            <p class="tx-name">{{ tx.name }}</p>
+            <p class="tx-meta">{{ tx.category }}</p>
+            <p class="tx-meta">{{ tx.date }}</p>
+            <span
+              class="tx-amount"
+              [class.income]="tx.type === 'income'"
+              [class.expense]="tx.type === 'expense'"
+            >
+              {{ tx.type === 'income' ? '+' : '-' }} ₾ {{ tx.amount }}
+            </span>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</div>
